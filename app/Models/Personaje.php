@@ -11,6 +11,7 @@ class Personaje extends Model
         'ki',
         'raza',
         'descripcion',
-        'imagen'
+        'imagen',
+        'user_id'
     ];
 }

@@ -45,7 +45,7 @@ class PersonajeController extends Controller
             "descripcion" => "required|min:2 ",
         ]);
 
-        Personaje::create($request->all());
+        Personaje::create([...$request->all(), "user_id"=> auth()->id()]);
     }
 
     /**

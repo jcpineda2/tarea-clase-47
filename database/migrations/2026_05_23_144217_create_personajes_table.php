@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('personajes', function (Blueprint $table) {
             $table->id();
             $table->string("nombre");
-            $table->int("ki");
+            $table->integer("ki");
             $table->string("raza");
             $table->text("imagen");
             $table->text("descripcion");

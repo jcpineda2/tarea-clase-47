@@ -12,7 +12,9 @@ class PersonajeController extends Controller
      */
     public function index()
     {
-        //
+        $personajes = Personaje::all();
+
+        return view("personajes", compact('personajes'));
     }
 
     /**
@@ -20,7 +22,7 @@ class PersonajeController extends Controller
      */
     public function create()
     {
-        //
+        return view("agregar-personaje");
     }
 
     /**
@@ -28,7 +30,15 @@ class PersonajeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            "nombre" => "required|min:2",
+            "imagen" => "required",
+            "ki" => "required|min:0",
+            "raza" => "required|min:2",
+            "descripcion" => "required|min:2 ",
+        ]);
+
+        Personaje::create($request->all());
     }
 
     /**

@@ -13,14 +13,18 @@
     <hr>
     <a href="/agregar-personaje">Crear nuevo personaje </a>
     <section>
-        <article>
-            <picture>
-                <img src="" alt="">
-            </picture>
-            <h3>Nombre</h3>
-            <h3>Ki</h3>
-            <h3>Raza</h3>
-        </article>
+        @forelse ($personajes as $personaje)
+            <article>
+                <picture>
+                    <img src="{{ $personaje->imagen }}" alt="{{ $personaje->nombre }}">
+                </picture>
+                <h3>{{ $personaje->nombre }}</h3>
+                <h3>{{ $personaje->ki }}</h3>
+                <h3>{{ $personaje->raza }}</h3>
+            </article>
+        @empty
+            <h4>No existen personajes registrados</h4>
+        @endforelse
     </section>
 </body>
 

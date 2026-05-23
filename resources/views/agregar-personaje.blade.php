@@ -13,6 +13,7 @@
     <form action="/personaje" method="post">
         @csrf
         <input type="text" name="nombre">
+        <input type="url" name="imagen">
         <input type="text" name="ki">
         <input type="text" name="raza">
         <input type="text" name="descripcion">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Rules\PalabrasProhibidas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -21,11 +22,12 @@ class UserController extends Controller
 
     public function store(Request $peticion){
         $peticion->validate([
-            "name" => "required|min:2|max:64",
+            "name" => ["required","min:2","max:64", new PalabrasProhibidas],
             "email" => "required|email",
             "fecha_nac" => "required|date",
             "password" =>"required|min:6"
         ]);
+
 
         User::create($peticion->all());
 

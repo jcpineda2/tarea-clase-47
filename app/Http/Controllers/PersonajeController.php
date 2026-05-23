@@ -30,7 +30,7 @@ class PersonajeController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+       $request->validate([
             "nombre" => "required|min:2",
             "imagen" => "required",
             "ki" => "required|min:0",

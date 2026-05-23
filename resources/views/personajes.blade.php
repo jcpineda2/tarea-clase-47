@@ -11,13 +11,24 @@
 
 <body class="bg-gradient-to-b from-indigo-950 via-gray-900 to-black min-h-screen">
     <header class="bg-gradient-to-r from-orange-700 to-red-700 shadow-lg border-b-4 border-yellow-500 p-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <span class="text-2xl font-bold text-yellow-300">Usuario</span>
-            <a href="/salir"
-                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded transition duration-300">
-                Cerrar Sesión
-            </a>
-        </div>
+        <nav class="max-w-7x1 mx-auto px-6 py-6 flex items-center justify-between">
+            <div>
+                <h1
+                    class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400">
+                    DRAGON BALL</h1>
+            </div>
+            <div class="flex items-center gap-8">
+                @if (auth()->check())
+                    <span class="text-2xl font-bold text-yellow-300">{{ auth()->user()->name}}</span>
+                    <a href="/salir" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white"></a>
+                @else
+                    <a href="/login"
+                        class="bg-gradient-to-r from-orange-500 to-yellow-400 hover:from-orange-600 hover:to-yellow-500">
+                        Iniciar sesión
+                    </a>
+                @endif
+            </div>
+        </nav>
     </header>
 
     <div class="max-w-7xl mx-auto p-6">

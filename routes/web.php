@@ -10,8 +10,10 @@ Route::get('/', function () {
 
 Route::get('/login', [UserController::class, "login"]);
 
+Route::post('/auth',[UserController::class, "authenticate"]);
 Route::get('/registro',[UserController::class, "registro"]);
 Route::post('/registro',[UserController::class, "store"]);
+Route::get('/salir',[UserController::class, "logout"]);
 
 Route::get("/agregar-personaje", [PersonajeController::class,"create"]);
 Route::post("/personaje", [PersonajeController::class,"store"]);

@@ -34,7 +34,11 @@ class UserController extends Controller
     }
 
     public function authenticate(Request $peticion){
-        $peticion->validate($peticion->all());
+
+        $peticion->validate([
+            "email" => "required|email",
+            "password" => "required|min:6"
+        ]);
 
         $usuario = User::where("email", $peticion->input("email"))->first();
 
@@ -50,6 +54,6 @@ class UserController extends Controller
 
     public function logout(){
         Auth::logout();
-        return redirect("/login");
+        return redirect("/login ");
     }
 }

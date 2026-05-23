@@ -51,9 +51,10 @@ class PersonajeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Personaje $personaje)
+    public function show(String $id)
     {
-        //
+        $personaje= Personaje::find($id);
+        return view("detalle-personajes",compact('personaje'));
     }
 
     /**

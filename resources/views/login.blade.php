@@ -15,11 +15,11 @@
         <form action="/auth" method="post" class="space-y-4">
             @csrf
             <div>
-                <input name="correo" type="email" placeholder="test@test.com"
+                <input name="email" type="email" placeholder="test@test.com"
                     class="w-full px-4 py-2 bg-gray-800 text-yellow-300 border-2 border-orange-500 rounded focus:outline-none focus:border-yellow-400 placeholder-gray-500">
             </div>
             <div>
-                <input name="clave" type="password" placeholder="*******"
+                <input name="password" type="password" placeholder="*******"
                     class="w-full px-4 py-2 bg-gray-800 text-yellow-300 border-2 border-orange-500 rounded focus:outline-none focus:border-yellow-400 placeholder-gray-500">
             </div>
             <button class="w-full bg-gradient-to-r from-orange-600 to-yellow-500 hover:from-orange-700 hover:to-yellow-600 text-gray-900 font-bold py-2 rounded transition duration-300 mt-6">

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -19,14 +21,35 @@ class UserController extends Controller
 
     public function store(Request $peticion){
         $peticion->validate([
-            "nombre" => "required|min:2|max:64",
-            "correo" => "required|email",
+            "name" => "required|min:2|max:64",
+            "email" => "required|email",
             "fecha_nac" => "required|date",
-            "clave" =>"required|min:6"
+            "password" =>"required|min:6"
         ]);
 
-        User::create([
+        User::create($peticion->all());
 
+        return redirect("/personaje",201);
+
+    }
+
+    public function authenticate(Request $peticion){
+        $peticion->validate($peticion->all());
+
+        $usuario = User::where("email", $peticion->input("email"))->first();
+
+        if($usuario && Hash::check($peticion->input("password"), $usuario->password)){
+            Auth::login($usuario);
+            return redirect("/personaje");
+        }
+
+        return back()->withErrors([
+            "email" => "Las credenciales no coinciden con nuestros registros",
         ]);
+    }
+
+    public function logout(){
+        Auth::logout();
+        return redirect("/login");
     }
 }

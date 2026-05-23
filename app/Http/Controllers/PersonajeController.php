@@ -12,6 +12,7 @@ class PersonajeController extends Controller
      */
     public function index()
     {
+
         $personajes = Personaje::all();
 
         return view("personajes", compact('personajes'));
@@ -22,6 +23,9 @@ class PersonajeController extends Controller
      */
     public function create()
     {
+        if (!auth()->check()) {
+            return redirect("/login")->with("error", "Debes estar autenticado para ver crear personajes");
+        }
         return view("agregar-personaje");
     }
 
@@ -30,7 +34,10 @@ class PersonajeController extends Controller
      */
     public function store(Request $request)
     {
-       $request->validate([
+        if (!auth()->check()) {
+            return redirect("/login")->with("error", "Debes estar autenticado para ver crear personajes");
+        }
+        $request->validate([
             "nombre" => "required|min:2",
             "imagen" => "required",
             "ki" => "required|min:0",

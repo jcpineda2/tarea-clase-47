@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>@yield("titulo", "Dragon Ball - Guerreros")</title>
+    <title>@yield('titulo', 'Dragon Ball - Guerreros')</title>
     @vite('resources/css/app.css')
 </head>
 
@@ -13,21 +13,28 @@
     <header class="bg-gradient-to-r from-orange-700 to-red-700 shadow-lg border-b-4 border-yellow-500 sticky top-0 z-50">
         <nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
             <div>
-                <a href="/personajes" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400 hover:opacity-80 transition">
+                <a href="/personajes"
+                    class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400 hover:opacity-80 transition">
                     DRAGON BALL
                 </a>
             </div>
             <div class="flex items-center gap-8">
                 @if (auth()->check())
                     <span class="text-lg font-bold text-yellow-300">Bienvenido, {{ auth()->user()->name }}</span>
-                    <a href="/salir" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-2 px-4 rounded transition duration-300">
+                    <a href="/salir"
+                        class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-2 px-4 rounded transition duration-300">
                         Cerrar sesión
                     </a>
                 @else
-                    <a href="/login" class="bg-gradient-to-r from-orange-500 to-yellow-400 hover:from-orange-600 hover:to-yellow-500 text-gray-900 font-bold py-2 px-4 rounded transition duration-300">
+                    <a href="/login"
+                        class="bg-gradient-to-r from-orange-500 to-yellow-400 hover:from-orange-600 hover:to-yellow-500 text-gray-900 font-bold py-2 px-4 rounded transition duration-300">
                         Iniciar sesión
                     </a>
                 @endif
+                <x-alert usuario="{{ auth()?->user()?->name }}">
+                    Esto se guarda en $slot
+                </x-alert>
+
             </div>
         </nav>
     </header>
@@ -36,7 +43,8 @@
         <div class="max-w-7xl mx-auto p-6">
             <!-- Mensajes de éxito -->
             @if (session('success'))
-                <div class="mb-6 bg-green-900/50 border-2 border-green-500 rounded-lg p-4 text-green-300 font-bold animate-pulse">
+                <div
+                    class="mb-6 bg-green-900/50 border-2 border-green-500 rounded-lg p-4 text-green-300 font-bold animate-pulse">
                     ✅ {{ session('success') }}
                 </div>
             @endif

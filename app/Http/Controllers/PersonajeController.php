@@ -96,7 +96,10 @@ class PersonajeController extends Controller
      */
     public function destroy(String $id)
     {
-        $personaje = Personaje::destroy($id);
+        if (!Auth::check()) {
+            return view("login");
+        }
+        Personaje::destroy($id);
         return redirect("/personaje", 201);
     }
 }

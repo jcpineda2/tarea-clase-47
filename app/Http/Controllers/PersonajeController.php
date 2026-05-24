@@ -45,7 +45,7 @@ class PersonajeController extends Controller
             "descripcion" => "required|min:2 ",
         ]);
 
-        Personaje::create([...$request->all(), "user_id"=> auth()->id()]);
+        Personaje::create([...$request->all(), "user_id" => auth()->id()]);
     }
 
     /**
@@ -53,31 +53,43 @@ class PersonajeController extends Controller
      */
     public function show(String $id)
     {
-        $personaje= Personaje::find($id);
-        return view("detalle-personajes",compact('personaje'));
+        $personaje = Personaje::find($id);
+        return view("detalle-personaje", compact('personaje'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Personaje $personaje)
+    public function edit(String $id)
     {
-        //
+
+        $personaje = Personaje::find($id);
+        return view("editar-personaje", compact('personaje'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Personaje $personaje)
+    public function update(Request $peticion, String $id)
     {
-        //
+        $personaje = Personaje::findOrFail($id);
+        $personaje->nombre = $peticion->input("nombre");
+        $personaje->raza = $peticion->input("raza");
+        $personaje->ki = $peticion->input("ki");
+        $personaje->imagen = $peticion->input("imagen");
+        $personaje->descripcion = $peticion->input("descripcion");
+
+        $personaje->save();
+
+        return view("detalle-personaje", compact('personaje'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Personaje $personaje)
+    public function destroy(String $id)
     {
-        //
+        $personaje = Personaje::destroy($id);
+        return redirect("/personaje", 201);
     }
 }

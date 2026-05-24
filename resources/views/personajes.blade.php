@@ -19,8 +19,9 @@
             </div>
             <div class="flex items-center gap-8">
                 @if (auth()->check())
-                    <span class="text-2xl font-bold text-yellow-300">{{ auth()->user()->name}}</span>
-                    <a href="/salir" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white"></a>
+                    <span class="text-2xl font-bold text-yellow-300">{{ auth()->user()->name }}</span>
+                    <a href="/salir"
+                        class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white"></a>
                 @else
                     <a href="/login"
                         class="bg-gradient-to-r from-orange-500 to-yellow-400 hover:from-orange-600 hover:to-yellow-500">
@@ -41,6 +42,21 @@
             @forelse ($personajes as $personaje)
                 <article
                     class="bg-gray-800 rounded-lg overflow-hidden shadow-2xl border-2 border-yellow-500 hover:border-yellow-300 hover:shadow-yellow-500/50 transition duration-300 transform hover:scale-105">
+                    <div class="flex gap-3">
+                        @if (auth()->check())
+                            <form action="/personaje/{{ $personaje->id }}" method="post">
+                                @csrf
+                                @method('DELETE')
+                                <button
+                                    class="z-50 inline-block bg-gradient-to-r from-red-600 to-emerald-600 hover:from-green-700 hover:to-red-700 text-white font-bold py-3 px-6 rounded-lg mb-8 transition duration-300">Eliminar</button>
+                            </form>
+                        @endif
+                        @if (auth()->check())
+                            <a href="/editar-personaje/{{ $personaje->id}}"
+                                class="z-50 inline-block bg-gradient-to-r from-red-600 to-emerald-600 hover:from-green-700 hover:to-red-700 text-white font-bold py-3 px-6 rounded-lg mb-8 transition duration-300">Editar
+                            </a>
+                        @endif
+                    </div>
                     <picture>
                         <img src="{{ $personaje->imagen }}" alt="{{ $personaje->nombre }}"
                             class=" m-auto h-64 object-cover">

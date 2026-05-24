@@ -19,3 +19,6 @@ Route::get("/agregar-personaje", [PersonajeController::class,"create"]);
 Route::post("/personaje", [PersonajeController::class,"store"]);
 Route::get("/personaje", [PersonajeController::class,"index"]);
 Route::get("/personaje/{id}", [PersonajeController::class,"show"]);
+Route::delete("/personaje/{id}", [PersonajeController::class,"destroy"]);
+Route::get("/editar-personaje/{id}", [PersonajeController::class,"edit"]);
+Route::put("/personaje/{id}", [PersonajeController::class,"update"]);

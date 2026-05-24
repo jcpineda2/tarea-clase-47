@@ -76,7 +76,7 @@
                     <!-- Botones de acción -->
                     @if (auth()->check() && auth()->user()->id === $personaje->user_id)
                         <div class="flex gap-4 pt-4">
-                            <a href="/personaje/{{ $personaje->id }}/editar"
+                            <a href="/editar-personaje/{{ $personaje->id }}"
                                 class="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 rounded-lg transition duration-300 text-center">
                                 ✏️ Editar
                             </a>

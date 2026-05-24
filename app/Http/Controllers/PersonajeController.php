@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Personaje;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PersonajeController extends Controller
 {
@@ -62,9 +63,12 @@ class PersonajeController extends Controller
      */
     public function edit(String $id)
     {
-
-        $personaje = Personaje::find($id);
-        return view("editar-personaje", compact('personaje'));
+        if (Auth::check()) {
+            $personaje = Personaje::find($id);
+            return view("editar-personaje", compact('personaje'));
+        } else {
+            return view("login");
+        }
     }
 
     /**
@@ -72,6 +76,9 @@ class PersonajeController extends Controller
      */
     public function update(Request $peticion, String $id)
     {
+        if (!Auth::check()) {
+            return view("login");
+        }
         $personaje = Personaje::findOrFail($id);
         $personaje->nombre = $peticion->input("nombre");
         $personaje->raza = $peticion->input("raza");

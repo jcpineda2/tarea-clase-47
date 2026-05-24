@@ -33,10 +33,12 @@
     </header>
 
     <div class="max-w-7xl mx-auto p-6">
-        <a href="/agregar-personaje"
-            class="inline-block bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-lg mb-8 transition duration-300">
-            ➕ Crear Nuevo Personaje
-        </a>
+        @auth
+            <a href="/agregar-personaje"
+                class="inline-block bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-lg mb-8 transition duration-300">
+                ➕ Crear Nuevo Personaje
+            </a>
+        @endauth
 
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse ($personajes as $personaje)
@@ -52,7 +54,7 @@
                             </form>
                         @endif
                         @if (auth()->check())
-                            <a href="/editar-personaje/{{ $personaje->id}}"
+                            <a href="/editar-personaje/{{ $personaje->id }}"
                                 class="z-50 inline-block bg-gradient-to-r from-red-600 to-emerald-600 hover:from-green-700 hover:to-red-700 text-white font-bold py-3 px-6 rounded-lg mb-8 transition duration-300">Editar
                             </a>
                         @endif

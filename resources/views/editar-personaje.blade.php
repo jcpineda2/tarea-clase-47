@@ -20,8 +20,10 @@
             </div>
         @endif
         <form action="/personaje/{{ $personaje->id }}" method="post" class="space-y-6">
-            @method('PUT')
-            @csrf
+            @auth
+                @method('PUT')
+                @csrf
+            @endauth
             <div>
                 <label class="block text-yellow-300 font-bold mb-2">Nombre</label>
                 <input required type="text" value="{{ $personaje->nombre }}" name="nombre"
